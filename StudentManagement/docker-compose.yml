@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "Admin@12345"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=StudentManagementDb;User Id=sa;Password=Admin@12345;TrustServerCertificate=True;
+      - Jwt__Key=SuperSecretKey@12345678901234567890
+      - Jwt__Issuer=StudentManagementAPI
+      - Jwt__Audience=StudentManagementClient
+    depends_on:
+      - sqlserver
+
+volumes:
+  sqldata:

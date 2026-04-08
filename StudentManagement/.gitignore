@@ -1,0 +1,13 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+logs/
+
+## Environment
+appsettings.Development.json
+
+## Docker
+docker-compose.override.yml
